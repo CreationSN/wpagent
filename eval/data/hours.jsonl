@@ -1,0 +1,34 @@
+{"group": "clear", "text": "Wednesday: Closed", "expect": {"Wednesday": "Closed"}}
+{"group": "clear", "text": "Friday: 11-24", "expect": {"Friday": "11:00 – 24:00"}}
+{"group": "clear", "text": "Monday – Friday: 10-22", "expect": {"Monday": "10:00 – 22:00", "Tuesday": "10:00 – 22:00", "Wednesday": "10:00 – 22:00", "Thursday": "10:00 – 22:00", "Friday": "10:00 – 22:00"}}
+{"group": "clear", "text": "weekend 12:00 - 20:00", "expect": {"Saturday": "12:00 – 20:00", "Sunday": "12:00 – 20:00"}}
+{"group": "clear", "text": "Sunday 11am - 6pm", "expect": {"Sunday": "11:00 – 18:00"}}
+{"group": "clear", "text": "sat and sun closed", "expect": {"Saturday": "Closed", "Sunday": "Closed"}}
+{"group": "clear", "text": "fri: 22-02", "expect": {"Friday": "22:00 – 02:00"}}
+{"group": "clear", "text": "Fri - Mon 9.30 - midnight", "expect": {"Friday": "09:30 – 24:00", "Saturday": "09:30 – 24:00", "Sunday": "09:30 – 24:00", "Monday": "09:30 – 24:00"}}
+{"group": "clear", "text": "Tuesday 10:00-21:00", "expect": {"Tuesday": "10:00 – 21:00"}}
+{"group": "clear", "text": "thu closed", "expect": {"Thursday": "Closed"}}
+{"group": "clear", "text": "every day 11-22", "expect": {"Monday": "11:00 – 22:00", "Tuesday": "11:00 – 22:00", "Wednesday": "11:00 – 22:00", "Thursday": "11:00 – 22:00", "Friday": "11:00 – 22:00", "Saturday": "11:00 – 22:00", "Sunday": "11:00 – 22:00"}}
+{"group": "clear", "text": "weekdays 10am to 10pm", "expect": {"Monday": "10:00 – 22:00", "Tuesday": "10:00 – 22:00", "Wednesday": "10:00 – 22:00", "Thursday": "10:00 – 22:00", "Friday": "10:00 – 22:00"}}
+{"group": "clear", "text": "Mon: 12-22\nTue: 12-22", "expect": {"Monday": "12:00 – 22:00", "Tuesday": "12:00 – 22:00"}}
+{"group": "clear", "text": "Saturday: 10:30 – 23:30", "expect": {"Saturday": "10:30 – 23:30"}}
+{"group": "clear", "text": "Sunday: noon - 8pm", "expect": {"Sunday": "12:00 – 20:00"}}
+{"group": "clear", "text": "Thursday hours are 4pm to 11pm", "expect": {"Thursday": "16:00 – 23:00"}}
+{"group": "clear", "text": "Wednesday from 11 until 22", "expect": {"Wednesday": "11:00 – 22:00"}}
+{"group": "clear", "text": "Saturday 12-23; Sunday 12-21", "expect": {"Saturday": "12:00 – 23:00", "Sunday": "12:00 – 21:00"}}
+{"group": "natural", "text": "we are closed on Mondays", "expect": {"Monday": "Closed"}}
+{"group": "natural", "text": "closed every Tuesday", "expect": {"Tuesday": "Closed"}}
+{"group": "natural", "text": "open from 9 to 5 on saturdays", "expect": {"Saturday": "09:00 – 17:00"}}
+{"group": "natural", "text": "on Sunday we open at 10 and close at 6pm", "expect": {"Sunday": "10:00 – 18:00"}}
+{"group": "natural", "text": "Friday and Saturday we stay open until midnight", "expect": {"Friday": "11:00 – 24:00", "Saturday": "12:00 – 24:00"}}
+{"group": "natural", "text": "Wednesdays we don't open at all", "expect": {"Wednesday": "Closed"}}
+{"group": "natural", "text": "Thursday we close one hour later than now", "expect": {"Thursday": "11:00 – 23:00"}}
+{"group": "natural", "text": "make Monday the same as Tuesday", "expect": {"Monday": "11:00 – 22:00"}}
+{"group": "natural", "text": "from now on sunday is a day off", "expect": {"Sunday": "Closed"}}
+{"group": "natural", "text": "Saturday opening time 11 instead of 12", "expect": {"Saturday": "11:00 – 23:00"}}
+{"group": "reject", "text": "Monday: 25-30"}
+{"group": "reject", "text": "Friday: 22-22"}
+{"group": "reject", "text": "Funday: 10-12"}
+{"group": "reject", "text": "open later"}
+{"group": "reject", "text": "make it nicer"}
+{"group": "reject", "text": "hours"}

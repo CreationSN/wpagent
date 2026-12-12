@@ -1,0 +1,51 @@
+/* Menu Item block — used on the website and in the editor. */
+.olive-menu-item {
+	margin: 0 0 1.25em;
+}
+
+.olive-menu-item__row {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.6em;
+}
+
+.olive-menu-item__name {
+	font-family: var(--wp--preset--font-family--vollkorn, serif);
+	font-size: 1.15em;
+	font-weight: 600;
+}
+
+/* Dotted line between dish and price. The " · " text is hidden (font-size: 0). */
+.olive-menu-item__dots {
+	flex: 1;
+	min-width: 1.5em;
+	margin-bottom: 0.4em;
+	border-bottom: 2px dotted currentColor;
+	opacity: 0.3;
+	font-size: 0;
+}
+
+.olive-menu-item__price {
+	white-space: nowrap;
+	font-weight: 700;
+	color: var(--wp--preset--color--accent-1, #5b6b3a);
+}
+
+.olive-menu-item__desc {
+	margin: 0.2em 0 0;
+	font-size: 0.92em;
+	color: var(--wp--preset--color--accent-4, #6f6a5f);
+}
+
+.olive-menu-item__tags {
+	display: inline-block;
+	margin: 0.4em 0 0;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	font-size: 0.7em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent-2, #c2693e);
+	background: color-mix(in srgb, var(--wp--preset--color--accent-2, #c2693e) 12%, transparent);
+}

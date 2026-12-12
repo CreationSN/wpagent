@@ -1,0 +1,112 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "name": "Cream", "slug": "base", "color": "#FBF8F2" },
+				{ "name": "Espresso", "slug": "contrast", "color": "#2B2A24" },
+				{ "name": "Olive", "slug": "accent-1", "color": "#5B6B3A" },
+				{ "name": "Terracotta", "slug": "accent-2", "color": "#B8603A" },
+				{ "name": "Sand", "slug": "accent-3", "color": "#EFE7DA" },
+				{ "name": "Stone", "slug": "accent-4", "color": "#6F6A5F" },
+				{ "name": "Light sand", "slug": "accent-5", "color": "#F4EEE4" },
+				{ "name": "Line", "slug": "accent-6", "color": "#DDD3C2" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Manrope",
+					"slug": "manrope",
+					"fontFamily": "Manrope, sans-serif",
+					"fontFace": [
+						{
+							"src": [ "file:./assets/fonts/manrope/Manrope-VariableFont_wght.woff2" ],
+							"fontWeight": "200 800",
+							"fontStyle": "normal",
+							"fontFamily": "Manrope"
+						}
+					]
+				},
+				{
+					"name": "Vollkorn",
+					"slug": "vollkorn",
+					"fontFamily": "Vollkorn, serif",
+					"fontFace": [
+						{
+							"src": [ "file:./assets/fonts/vollkorn/Vollkorn-VariableFont_wght.woff2" ],
+							"fontWeight": "400 900",
+							"fontStyle": "normal",
+							"fontFamily": "Vollkorn"
+						},
+						{
+							"src": [ "file:./assets/fonts/vollkorn/Vollkorn-Italic-VariableFont_wght.woff2" ],
+							"fontWeight": "400 900",
+							"fontStyle": "italic",
+							"fontFamily": "Vollkorn"
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|manrope"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|vollkorn",
+					"fontWeight": "500",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h1": { "typography": { "fontSize": "clamp(2.8rem, 6vw, 4.6rem)" } },
+			"h2": {
+				"typography": { "fontSize": "clamp(2rem, 3.4vw, 2.7rem)" },
+				"color": { "text": "var:preset|color|accent-1" }
+			},
+			"h3": { "typography": { "fontSize": "1.4rem", "fontWeight": "600" } },
+			"link": {
+				"color": { "text": "var:preset|color|accent-1" },
+				":hover": { "color": { "text": "var:preset|color|accent-2" } }
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|base"
+				},
+				"border": { "radius": "999px" },
+				"typography": { "fontWeight": "600" },
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-2",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|vollkorn",
+					"fontSize": "1.7rem",
+					"fontWeight": "600"
+				}
+			},
+			"core/navigation": {
+				"typography": { "fontSize": "1rem", "fontWeight": "500" }
+			},
+			"core/separator": {
+				"color": { "text": "var:preset|color|accent-6" }
+			}
+		},
+		"css": "html{scroll-behavior:smooth}:where(h2,h3)[id]{scroll-margin-top:1.5rem}.wp-block-cover h1,.wp-block-cover p{color:#fff}.olive-hero-kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.85rem;font-weight:700}.olive-footer a{color:inherit}.olive-footer a:hover{color:var(--wp--preset--color--accent-3)}"
+	}
+}

@@ -1,0 +1,25 @@
+{"group": "clear", "text": "Hummus 9.50", "dish": "Hummus", "price": "9.50 €"}
+{"group": "clear", "text": "change the price of hummus to 9,5 €", "dish": "Hummus", "price": "9.50 €"}
+{"group": "clear", "text": "calamari 13", "dish": "Fried calamari", "price": "13.00 €"}
+{"group": "clear", "text": "house wine 10 / 45", "dish": "House red or white wine", "price": "10.00 € / 45.00 €"}
+{"group": "clear", "text": "humus 9.5", "dish": "Hummus", "price": "9.50 €"}
+{"group": "clear", "text": "baklava: 7.50", "dish": "Baklava", "price": "7.50 €"}
+{"group": "clear", "text": "set lamb kofta to 25", "dish": "Lamb kofta", "price": "25.00 €"}
+{"group": "clear", "text": "sea bass 28 €", "dish": "Grilled sea bass", "price": "28.00 €"}
+{"group": "clear", "text": "the mint tea is now 4.20", "dish": "Fresh mint tea", "price": "4.20 €"}
+{"group": "clear", "text": "coffee 3.80", "dish": "Coffee or espresso", "price": "3.80 €"}
+{"group": "clear", "text": "chocolate mousse 8.5", "dish": "Dark chocolate mousse", "price": "8.50 €"}
+{"group": "clear", "text": "orzo 20", "dish": "Mushroom and spinach orzo", "price": "20.00 €"}
+{"group": "clear", "text": "souvlaki 22", "dish": "Chicken souvlaki plate", "price": "22.00 €"}
+{"group": "natural", "text": "€4.50 for the lemonade", "dish": "Homemade lemonade", "price": "4.50 €"}
+{"group": "natural", "text": "make the falafel bowl cost 19 euros", "dish": "Falafel bowl", "price": "19.00 €"}
+{"group": "natural", "text": "halloumi up to 11", "dish": "Grilled halloumi", "price": "11.00 €"}
+{"group": "natural", "text": "raise the price of the burrata salad to 14", "dish": "Tomato and burrata salad", "price": "14.00 €"}
+{"group": "natural", "text": "the orange cake should be 8.90 now", "dish": "Orange and olive oil cake", "price": "8.90 €"}
+{"group": "natural", "text": "espresso costs 3 euros from today", "dish": "Coffee or espresso", "price": "3.00 €"}
+{"group": "natural", "text": "put the sea bass at twenty-nine", "dish": "Grilled sea bass", "price": "29.00 €"}
+{"group": "reject", "text": "pizza 10"}
+{"group": "reject", "text": "hummus"}
+{"group": "reject", "text": "hummus 0"}
+{"group": "reject", "text": "hummus abc"}
+{"group": "reject", "text": "make everything cheaper"}

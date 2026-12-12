@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+qdrant_storage/
+wp_data/
+wp_db/
+analytics.db
+*.log
+/data/
+/eval/results/
+.pytest_cache/

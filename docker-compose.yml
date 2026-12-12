@@ -1,0 +1,70 @@
+# Local infrastructure.
+#   Start Qdrant only:            docker compose up -d qdrant
+#   Also start a test WordPress:  docker compose --profile wordpress up -d
+#
+# Every port is bound to 127.0.0.1, so nothing is reachable from your network.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.19.0
+    container_name: rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"   # REST API + web dashboard (http://127.0.0.1:6333/dashboard)
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"   # no usage data sent out
+      # Without a key + with CORS on, any website open in your browser could
+      # read or wipe the vectors via http://127.0.0.1:6333.
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?Set QDRANT_API_KEY in .env}
+      QDRANT__SERVICE__ENABLE_CORS: "false"
+
+  # ---- Optional local WordPress (only if you don't already have one) ----
+  mariadb:
+    image: mariadb:11.4
+    profiles: ["wordpress"]
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: rootpass
+    volumes:
+      - ./wp_db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6.7-php8.3-apache
+    profiles: ["wordpress"]
+    restart: unless-stopped
+    depends_on: [mariadb]
+    ports:
+      - "127.0.0.1:8080:80"
+    environment: &wp-env
+      WORDPRESS_DB_HOST: mariadb
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      # Lets the mu-plugin reach the FastAPI app running on your Windows host.
+      WORDPRESS_CONFIG_EXTRA: |
+        define('RAG_SYNC_URL', 'http://host.docker.internal:8000');
+        define('RAG_SYNC_SECRET', '${SYNC_SECRET}');
+        define('WP_ENVIRONMENT_TYPE', 'local');
+    extra_hosts: &wp-hosts
+      - "host.docker.internal:host-gateway"
+    volumes: &wp-volumes
+      - ./wp_data:/var/www/html
+      - ./wordpress/mu-plugins:/var/www/html/wp-content/mu-plugins
+      # Our own code lives in this project (not inside wp_data):
+      - ./wordpress/plugins/restaurant-blocks:/var/www/html/wp-content/plugins/restaurant-blocks
+      - ./wordpress/themes/olive-thyme:/var/www/html/wp-content/themes/olive-thyme
+
+  # WordPress command line. Example:  docker compose run --rm wpcli wp plugin list
+  wpcli:
+    image: wordpress:cli-2.11-php8.3
+    profiles: ["cli"]
+    user: "33:33"   # same user as the web server (www-data), so file permissions match
+    # No depends_on: MariaDB is started by the "wordpress" profile (start.ps1).
+    environment: *wp-env
+    extra_hosts: *wp-hosts
+    volumes: *wp-volumes

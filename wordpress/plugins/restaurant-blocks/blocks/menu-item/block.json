@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "olive/menu-item",
+	"version": "1.0.0",
+	"title": "Menu Item",
+	"category": "text",
+	"icon": "food",
+	"description": "One dish on the menu: name, price, short description and dietary tags (V, VG, GF).",
+	"keywords": [ "menu", "dish", "food", "price", "restaurant" ],
+	"textdomain": "restaurant-blocks",
+	"attributes": {
+		"name": {
+			"type": "string",
+			"source": "html",
+			"selector": ".olive-menu-item__name"
+		},
+		"price": {
+			"type": "string",
+			"source": "html",
+			"selector": ".olive-menu-item__price"
+		},
+		"description": {
+			"type": "string",
+			"source": "html",
+			"selector": ".olive-menu-item__desc"
+		},
+		"tags": {
+			"type": "string",
+			"source": "html",
+			"selector": ".olive-menu-item__tags"
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true
+	},
+	"example": {
+		"attributes": {
+			"name": "Grilled sea bass",
+			"price": "27.00 €",
+			"description": "With lemon potatoes and herb oil",
+			"tags": "GF"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
+}
